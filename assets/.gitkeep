@@ -1,0 +1,5 @@
+# This file ensures the assets directory is tracked by git
+# Place icon files here when available:
+# - icon.png (512x512)
+# - icon.ico (Windows)
+# - icon.icns (macOS)

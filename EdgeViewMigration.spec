@@ -40,10 +40,15 @@ exe = EXE(
     entitlements_file=None,
 )
 
+import os
+
+# Only include icon if it exists
+icon_path = 'assets/icon.icns' if os.path.exists('assets/icon.icns') else None
+
 app = BUNDLE(
     exe,
     name='EdgeView Migration Tool.app',
-    icon='assets/icon.icns',
+    icon=icon_path,
     bundle_identifier='com.zellatech.edgeview-migration',
     info_plist={
         'NSHighResolutionCapable': 'True',
