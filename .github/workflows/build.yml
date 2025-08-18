@@ -29,12 +29,14 @@ jobs:
     - name: Build Windows executable
       run: |
         pyinstaller EdgeViewMigration.spec
+        # Rename to platform-specific name
+        mv "dist/EdgeView Migration Tool.exe" "dist/EdgeView-Migration-Tool-Windows.exe"
     
     - name: Upload Windows artifact
       uses: actions/upload-artifact@v4
       with:
         name: EdgeView-Migration-Tool-Windows
-        path: dist/*
+        path: dist/*.exe
 
   build-macos:
     runs-on: macos-latest
@@ -59,14 +61,16 @@ jobs:
         touch assets/.gitkeep
         # Build the app
         pyinstaller EdgeViewMigration.spec || echo "Build completed with warnings"
+        # Create a zip of the app bundle
+        cd dist
+        zip -r "EdgeView-Migration-Tool-macOS.zip" "EdgeView Migration Tool.app"
+        cd ..
     
     - name: Upload macOS artifact
       uses: actions/upload-artifact@v4
       with:
         name: EdgeView-Migration-Tool-macOS
-        path: |
-          dist/*.app
-          dist/EdgeView*Migration*Tool*
+        path: dist/*.zip
 
   build-linux:
     runs-on: ubuntu-latest
@@ -92,12 +96,14 @@ jobs:
     - name: Build Linux executable
       run: |
         pyinstaller EdgeViewMigration.spec
+        # Rename to platform-specific name
+        mv "dist/EdgeView Migration Tool" "dist/EdgeView-Migration-Tool-Linux"
     
     - name: Upload Linux artifact
       uses: actions/upload-artifact@v4
       with:
         name: EdgeView-Migration-Tool-Linux
-        path: dist/*
+        path: dist/EdgeView-Migration-Tool-Linux
 
   create-release:
     needs: [build-windows, build-macos, build-linux]
