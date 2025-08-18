@@ -1087,7 +1087,7 @@ class EdgeViewMigrationTool(QMainWindow):
         
     def init_ui(self):
         """Initialize the user interface"""
-        self.setWindowTitle("EdgeView Migration Tool v1.0.0")
+        self.setWindowTitle("EdgeView Migration Tool v1.0.1")
         self.setMinimumSize(1000, 700)
         
         # Central widget

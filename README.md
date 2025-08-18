@@ -2,7 +2,7 @@
 
 ![Build Status](https://github.com/ZellaTech/EdgeView-Migration-Tool/workflows/Build%20EdgeView%20Migration%20Tool/badge.svg)
 ![License](https://img.shields.io/badge/license-MIT-blue.svg)
-![Version](https://img.shields.io/badge/version-1.0.0-green.svg)
+![Version](https://img.shields.io/badge/version-1.0.1-green.svg)
 
 A professional desktop application for migrating EdgeMarc devices between EdgeView platforms.
 

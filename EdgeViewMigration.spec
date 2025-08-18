@@ -55,8 +55,8 @@ app = BUNDLE(
         'NSRequiresAquaSystemAppearance': 'False',
         'CFBundleDisplayName': 'EdgeView Migration Tool',
         'CFBundleName': 'EdgeView Migration Tool',
-        'CFBundleShortVersionString': '1.0.0',
-        'CFBundleVersion': '1.0.0',
+        'CFBundleShortVersionString': '1.0.1',
+        'CFBundleVersion': '1.0.1',
         'LSMinimumSystemVersion': '10.13.0',
     },
 )
