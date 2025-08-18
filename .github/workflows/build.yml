@@ -11,7 +11,7 @@ on:
 
 jobs:
   build-windows:
-    runs-on: [self-hosted, ZLA-VUL-DAL, windows-latest]
+    runs-on: windows-latest
     steps:
     - uses: actions/checkout@v4
     
@@ -37,7 +37,7 @@ jobs:
         path: dist/*
 
   build-macos:
-    runs-on: [self-hosted, ZLA-VUL-DAL, macos-latest]
+    runs-on: macos-latest
     steps:
     - uses: actions/checkout@v4
     
@@ -69,7 +69,7 @@ jobs:
           dist/EdgeView*Migration*Tool*
 
   build-linux:
-    runs-on: [self-hosted, ZLA-VUL-DAL, ubuntu-latest]
+    runs-on: ubuntu-latest
     steps:
     - uses: actions/checkout@v4
     
@@ -101,7 +101,7 @@ jobs:
 
   create-release:
     needs: [build-windows, build-macos, build-linux]
-    runs-on: [self-hosted, ZLA-VUL-DAL, ubuntu-latest]
+    runs-on: [self-hosted, ZLA-VUL-DAL]
     if: startsWith(github.ref, 'refs/tags/')
     
     steps:
